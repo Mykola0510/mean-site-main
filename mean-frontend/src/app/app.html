@@ -1,0 +1,27 @@
+<div class="page">
+  <header class="header">
+    <div class="logo">MEAN App</div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-content">
+      <h1>MEAN demo</h1>
+      <p class="subtitle">Messages from Express backend (and MongoDB if configured):</p>
+
+      <div class="status" *ngIf="loading">Loading messages...</div>
+      <div class="status error" *ngIf="error">{{ error }}</div>
+
+      <ul class="messages" *ngIf="!loading && messages.length">
+        <li *ngFor="let m of messages">{{ m.text }}</li>
+      </ul>
+
+      <div class="empty" *ngIf="!loading && !messages.length && !error">
+        No messages yet. Try adding one.
+      </div>
+
+      <button (click)="addMessage()">Add message</button>
+    </div>
+  </main>
+
+  <footer class="footer">© 2025 MEAN demo</footer>
+</div>
